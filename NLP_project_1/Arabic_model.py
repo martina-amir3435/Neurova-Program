@@ -1,7 +1,7 @@
 """Arabic sentiment model."""
 import os
 import joblib
-import Preprocessing_pipeline  # noqa: F401  (needed to load the weights)
+import Preprocessing_pipeline  
 
 WEIGHTS = os.path.join(os.path.dirname(os.path.abspath(__file__)), "Arabic_model_weights.pkl")
 
