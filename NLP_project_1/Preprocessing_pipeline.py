@@ -1,8 +1,5 @@
-"""Classical NLP preprocessing for Arabic and English text (no transformers, no deep learning).
+#Classical NLP preprocessing for Arabic and English text (no transformers, no deep learning).
 
-Steps: lowercase / normalise -> remove URLs, HTML, mentions, hashtags symbols, digits,
-punctuation, emojis -> tokenise -> remove stop-words -> light stemming.
-"""
 import re
 
 def mark_negation(tokens, negators, window=2):
