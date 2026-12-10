@@ -52,6 +52,7 @@ Both are the Kaggle files named in the project brief:
 Arabic: mohamedramadan2040/arabic-customer-reviews: data/Final_Data.csv , 40,046 rows, 3 classes.
 columns 
 review_description, rating (negative/neutral/positive).
+
 English: mwallerphunware/imbd-movie-reviews-for-binary-sentimentanalysis: data/MovieReviewTrainingDatabase.csv , 25,000 rows, balanced.
 columns 
 sentiment (Positive/Negative) 
