@@ -1,3 +1,5 @@
+import gzip
+
 import pandas as pd
 import torch
 
@@ -9,7 +11,11 @@ from src.preprocessing.vocab import encode
 
 @torch.no_grad()
 def predict(texts: list, checkpoint_path: str) -> pd.DataFrame:
-    checkpoint = torch.load(checkpoint_path, map_location=DEVICE, weights_only=True)
+    if checkpoint_path.endswith(".gz"):
+        with gzip.open(checkpoint_path, "rb") as checkpoint_file:
+            checkpoint = torch.load(checkpoint_file, map_location=DEVICE, weights_only=True)
+    else:
+        checkpoint = torch.load(checkpoint_path, map_location=DEVICE, weights_only=True)
     cfg = Config(**checkpoint["config"])
     model = ToxicLSTM(len(checkpoint["vocab"]), cfg).to(DEVICE)
     model.load_state_dict(checkpoint["model"])
