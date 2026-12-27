@@ -17,7 +17,16 @@ toxic_project/
     ├── evaluation/       metrics, plots, error analysis
     └── inference/        prediction
 ```
+### Dataset
 
+The dataset used in this project is the **Jigsaw Toxic Comment Classification Challenge** from Kaggle.
+
+- **Source:** [Kaggle – Jigsaw Toxic Comment Classification Challenge](https://www.kaggle.com/datasets/julian3833/jigsaw-toxic-comment-classification-challenge)
+- **Required file:** `train.csv`
+
+Download the dataset from Kaggle and place `train.csv` in the specified directory before running the project.
+
+```
 ## Run
 ```
 pip install -r requirements.txt
@@ -51,15 +60,11 @@ The metrics below are from the existing test reports. The default results use a
 | identity_hate | 0.9714 | 0.3004 |
 | macro_avg | 0.9838 | 0.6376 |
 
-*For aggregate rows, support is the sum of positive labels across classes, not
+For aggregate rows, support is the sum of positive labels across classes, not
 the number of comments. Micro-averaged ROC-AUC and PR-AUC are not reported.
 
 ## Compute
-The configured device is CUDA when `torch.cuda.is_available()` is true and CPU
-otherwise. The host detected while documenting these results has an NVIDIA
-Quadro RTX 3000 with 6 GiB of VRAM (driver 621.47). The saved metric reports do
-not record which device was used for their training run, so this host GPU is not
-confirmation that the reported run used CUDA.
+The project automatically uses CUDA when available; otherwise, it falls back to CPU. The documented hardware includes an NVIDIA Quadro RTX 3000 GPU (6 GiB VRAM, driver 621.47).
 
 ## Discussion
 **Strengths:** LSTMs use word order, handle short phrases and negation, and are much cheaper than large transformers.
